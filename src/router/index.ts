@@ -36,8 +36,8 @@ const router = createRouter({
       path: '/community',
       component: () => import('../views/community.vue'),
     },
-    // 新建帖子：文本编辑 + 导入本地 .md。目前**只做界面**，发布不联网
-    // （见 `views/post-editor.vue` 头部说明）。路径挂在 `/community` 下，
+    // 新建帖子：文本编辑 + 导入本地 .md + Markdown 预览，发布走真实接口
+    // `POST /post/upload`（见 `views/post-editor.vue`）。路径挂在 `/community` 下，
     // 与列表页是两条静态路径，不冲突。
     {
       name: 'post-new',
@@ -64,6 +64,14 @@ const router = createRouter({
       name: 'post',
       path: '/document/:userid/:postid',
       component: () => import('../views/document.vue'),
+    },
+    // WebRTC 协议自测页：同一页面里两个 RTCPeerConnection 本地回环，
+    // 不读配置、不调后端、不写 cookie。刻意**不进侧栏导航**（与站内其他页面无关），
+    // 只能直接输 `/webrtc` 访问。
+    {
+      name: 'webrtc',
+      path: '/webrtc',
+      component: () => import('../views/webrtc.vue'),
     },
     // 关于页的内容是仓库里的 README，静态资源，不经过后端。
     {
