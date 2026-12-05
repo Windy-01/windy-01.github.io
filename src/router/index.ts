@@ -73,6 +73,13 @@ const router = createRouter({
       path: '/webrtc',
       component: () => import('../views/webrtc.vue'),
     },
+    // 接口自检页：逐条探测后端接口的连通性（单条 / 全部），写操作只发 OPTIONS。
+    // 同样是**站内工具页**，不进侧栏、不读业务配置以外的状态、不写 cookie。
+    {
+      name: 'devtools',
+      path: '/devtools',
+      component: () => import('../views/devtools.vue'),
+    },
     // 关于页的内容是仓库里的 README，静态资源，不经过后端。
     {
       name: 'about',
